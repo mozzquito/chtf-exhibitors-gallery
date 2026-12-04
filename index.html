@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHTF Exhibitors & Product Gallery — แปลไทย + คอนแท็กครบ (1,915 บริษัท)</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --card2: #263348; --text: #f1f5f9;
+    --muted: #94a3b8; --accent: #38bdf8; --accent2: #818cf8; --border: #334155;
+    --wx: #22c55e; --wx-bg: rgba(34,197,94,.14); --wx-bd: rgba(34,197,94,.38);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", "Sarabun", sans-serif; background: var(--bg); color: var(--text); }
+  header { position: sticky; top: 0; z-index: 20; background: rgba(15,23,42,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 20px; }
+  .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; max-width: 1480px; margin: 0 auto 10px; }
+  h1 { margin: 0; font-size: 18px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+  .lang-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .lang-switch button { border: 0; border-radius: 0; padding: 5px 11px; font-size: 12.5px; background: var(--card); color: var(--muted); }
+  .lang-switch button.active { background: var(--accent); color: #0f172a; font-weight: 700; }
+  .stats { font-size: 13px; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1480px; margin: 0 auto; align-items: center; }
+  input, select, button { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 13.5px; }
+  input[type="search"] { flex: 1 1 280px; }
+  select { max-width: 340px; }
+  button { cursor: pointer; transition: background .15s, border-color .15s; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.active { background: var(--accent); color: #0f172a; font-weight: 700; border-color: var(--accent); }
+  label.chk { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--muted); cursor: pointer; user-select: none; }
+  main { max-width: 1480px; margin: 18px auto 44px; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 16px; }
+  .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+  .card-head { display: flex; gap: 12px; align-items: center; }
+  .logo { width: 52px; height: 52px; object-fit: contain; background: #fff; border-radius: 8px; padding: 4px; flex-shrink: 0; }
+  .title-cn { font-weight: 700; font-size: 15px; line-height: 1.3; }
+  .title-en { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(56,189,248,.14); color: var(--accent); border: 1px solid rgba(56,189,248,.3); }
+  .booth { background: rgba(129,140,248,.16); color: #c7d2fe; border-color: rgba(129,140,248,.35); }
+  .tp { font-size: 13px; color: #e2e8f0; background: var(--card2); padding: 8px 10px; border-radius: 8px; line-height: 1.45; }
+  .tp-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .profile { font-size: 12.8px; color: #cbd5e1; line-height: 1.55; max-height: 98px; overflow: hidden; cursor: pointer; position: relative; }
+  .profile.expanded { max-height: none; }
+  .contact-box { background: #131d31; border: 1px solid #2c3b55; border-radius: 10px; padding: 10px 11px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+  .contact-title { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 12px; color: #93c5fd; margin-bottom: 2px; }
+  .c-row { display: flex; align-items: flex-start; gap: 7px; line-height: 1.4; flex-wrap: wrap; }
+  .c-lbl { color: var(--muted); flex-shrink: 0; min-width: 78px; font-size: 11.5px; }
+  .c-val { color: #f1f5f9; word-break: break-word; flex: 1; }
+  .wx-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--wx-bg); border: 1px solid var(--wx-bd); color: #86efac; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+  .wx-hint { font-size: 10.5px; color: #86efac; opacity: .82; }
+  .copy-btn { padding: 2px 7px; font-size: 11px; border-radius: 5px; background: rgba(148,163,184,.14); border: 1px solid rgba(148,163,184,.28); color: #e2e8f0; cursor: pointer; }
+  .copy-btn:hover { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .thumb-box { background: #0b1220; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); cursor: pointer; }
+  .thumb-box img { width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .15s; }
+  .thumb-box:hover img { transform: scale(1.04); }
+  .thumb-cap { font-size: 11px; padding: 4px 6px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--border); gap: 8px; flex-wrap: wrap; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .pcard { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .pcard img { width: 100%; height: 180px; object-fit: cover; background: #0b1220; cursor: pointer; }
+  .pcard-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .pcard-name { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+  .pcard-sub { font-size: 11.5px; color: var(--muted); }
+  .pcard-co { font-size: 12px; color: #93c5fd; margin-top: 2px; }
+  .pager { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.86); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
+  #modal.open { display: flex; }
+  .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; max-width: 920px; width: 100%; max-height: 92vh; overflow: auto; padding: 18px; }
+  .modal-img { width: 100%; max-height: 54vh; object-fit: contain; background: #0b1220; border-radius: 8px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .more-imgs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .more-imgs img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid transparent; }
+  .more-imgs img.sel { border-color: var(--accent); }
+  #toast { position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #052e16; font-weight: 700; padding: 10px 16px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 90; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <h1>CHTF Exhibitors & Product Gallery</h1>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div class="lang-switch" title="สลับภาษาคำอธิบายและชื่อสินค้า">
+        <button id="langTh" class="active" onclick="setLang('th')">🇹🇭 ไทย</button>
+        <button id="langEn" onclick="setLang('en')">🇬🇧 EN</button>
+        <button id="langCn" onclick="setLang('cn')">🇨🇳 中文</button>
+      </div>
+      <div class="stats" id="stats">กำลังโหลดข้อมูล...</div>
+    </div>
+  </div>
+  <div class="controls">
+    <input type="search" id="q" placeholder="ค้นหาภาษาไทย/จีน/อังกฤษ: ชื่อบริษัท, สินค้า, บูธ, อีเมล, เบอร์โทร...">
+    <select id="cat"><option value="">ทุกหมวดหมู่ (24 หมวด)</option></select>
+    <button id="btnCompanies" class="active">มุมมองบริษัท</button>
+    <button id="btnProducts">แกลเลอรีรูปผลิตภัณฑ์</button>
+    <label class="chk"><input type="checkbox" id="onlyImgs"> มีรูปสินค้า</label>
+    <label class="chk"><input type="checkbox" id="onlyWx"> มีมือถือ/WeChat</label>
+    <label class="chk"><input type="checkbox" id="onlyEmail"> มี Email</label>
+  </div>
+</header>
+<main>
+  <div id="container"></div>
+  <div class="pager" id="pager"></div>
+</main>
+<div id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div id="mTitle" style="font-weight:700;font-size:16px"></div>
+        <div id="mOrig" style="font-size:12.5px;color:var(--muted);margin-top:2px"></div>
+        <div id="mSub" style="font-size:13px;color:#93c5fd;margin-top:4px"></div>
+      </div>
+      <button onclick="closeModal()">ปิด ✕</button>
+    </div>
+    <img id="mImg" class="modal-img" src="" alt="">
+    <div id="mThumbs" class="more-imgs"></div>
+    <p id="mDesc" style="font-size:13.5px;line-height:1.6;color:#cbd5e1;margin-top:12px"></p>
+    <div id="mContact" style="margin-top:12px"></div>
+    <div id="mLinks" style="font-size:13px;margin-top:12px"></div>
+  </div>
+</div>
+<div id="toast">คัดลอกแล้ว!</div>
+<script src="chtf_data.js"></script>
+<script>
+const D = window.CHTF_DATA;
+const catMap = Object.fromEntries(D.categories.map(c => [c.cn, c.th]));
+const catSel = document.getElementById('cat');
+D.categories.forEach(c => {
+  const o = document.createElement('option');
+  o.value = c.cn;
+  o.textContent = `${c.th} (${c.count})`;
+  catSel.appendChild(o);
+});
+
+let mode = 'companies';
+let lang = 'th';
+let page = 1;
+const PAGE_SIZE = 24;
+let copyStore = {};
+let copySeq = 0;
+
+const allProducts = [];
+D.companies.forEach(co => {
+  (co.prods || []).forEach(p => {
+    allProducts.push({ ...p, co });
+  });
+});
+
+function esc(s){ return (s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function regCopy(txt, label) {
+  const k = 'c' + (++copySeq);
+  copyStore[k] = { txt, label };
+  return k;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function doCopy(key) {
+  const entry = copyStore[key];
+  if (!entry || !entry.txt) return;
+  const { txt, label } = entry;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(`คัดลอก ${label} แล้ว: ${txt.slice(0, 42)}`));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast(`คัดลอก ${label} แล้ว`);
+  }
+}
+
+function setLang(l) {
+  lang = l;
+  ['Th','En','Cn'].forEach(k => document.getElementById('lang'+k).classList.remove('active'));
+  document.getElementById('lang' + l[0].toUpperCase() + l[1]).classList.add('active');
+  render();
+}
+
+function getMainProdText(co) {
+  if (lang === 'th') return co.tp_th || co.tp || '';
+  return co.tp || co.tp_th || '';
+}
+function getProfileText(co) {
+  if (lang === 'th') return co.p_th || co.p_en || co.p_cn || '';
+  if (lang === 'en') return co.p_en || co.p_cn || '';
+  return co.p_cn || co.p_en || '';
+}
+function getProdName(p) {
+  if (lang === 'th') return p.nt || p.n || p.ne || '';
+  if (lang === 'en') return p.ne || p.n || '';
+  return p.n || p.ne || '';
+}
+
+function buildContactSummaryText(co) {
+  const c = co.c || {};
+  const lines = [
+    `${co.cn}${co.en ? ' (' + co.en + ')' : ''}`,
+    co.booth ? `Booth: ${co.booth}` : '',
+    c.n ? `Contact: ${c.n}${c.pt ? ' (' + c.pt + ')' : (c.p ? ' (' + c.p + ')' : '')}` : '',
+    c.wx ? `WeChat ID: ${c.wx}` : '',
+    c.m ? `Mobile / WeChat (CN): ${c.m}` : '',
+    c.t ? `Tel: ${c.t}` : '',
+    c.e ? `Email: ${c.e}` : '',
+    c.qq ? `QQ: ${c.qq}` : '',
+    c.w ? `Website: ${c.w}` : '',
+    c.ac ? `Address: ${c.ac}` : '',
+    `CHTF: https://e.chtf.com/#/exhorDetails/${co.id}`,
+  ].filter(Boolean);
+  return lines.join('\n');
+}
+
+function renderContactBox(co) {
+  const c = co.c || {};
+  const hasAny = c.n || c.m || c.wx || c.e || c.t || c.w || c.ac || (c.so && c.so.length);
+  if (!hasAny) return '';
+  const postLabel = lang === 'th' ? (c.pt || c.p) : c.p;
+  const rows = [];
+  if (c.n) {
+    rows.push(`<div class="c-row"><span class="c-lbl">👤 ผู้ติดต่อ</span><span class="c-val"><strong>${esc(c.n)}</strong>${postLabel ? ` <span style="color:var(--muted)">(${esc(postLabel)})</span>` : ''}</span></div>`);
+  }
+  if (c.wx) {
+    const k = regCopy(c.wx, 'WeChat ID');
+    rows.push(`<div class="c-row"><span class="c-lbl">💬 WeChat</span><span class="c-val"><span class="wx-badge">${esc(c.wx)}</span> <button class="copy-btn" onclick="doCopy('${k}')">คัดลอก</button></span></div>`);
+  }
+  if (c.m) {
+    const k = regCopy(c.m, 'เบอร์มือถือ/WeChat');
+    rows.push(`<div class="c-row"><span class="c-lbl">💬 มือถือ/WeChat</span><span class="c-val"><span class="wx-badge">📱 ${esc(c.m)}</span> <button class="copy-btn" onclick="doCopy('${k}')">คัดลอก</button> <span class="wx-hint">(ลองค้นหาใน WeChat)</span></span></div>`);
+  }
+  if (c.e) {
+    const k = regCopy(c.e, 'Email');
+    rows.push(`<div class="c-row"><span class="c-lbl">✉️ Email</span><span class="c-val"><a href="mailto:${esc(c.e)}">${esc(c.e)}</a> <button class="copy-btn" onclick="doCopy('${k}')">คัดลอก</button></span></div>`);
+  }
+  if (c.t) {
+    const k = regCopy(c.t, 'เบอร์โทร');
+    rows.push(`<div class="c-row"><span class="c-lbl">📞 โทรศัพท์</span><span class="c-val"><a href="tel:${esc(c.t)}">${esc(c.t)}</a> <button class="copy-btn" onclick="doCopy('${k}')">คัดลอก</button></span></div>`);
+  }
+  if (c.qq) {
+    const k = regCopy(c.qq, 'QQ');
+    rows.push(`<div class="c-row"><span class="c-lbl">🐧 QQ</span><span class="c-val">${esc(c.qq)} <button class="copy-btn" onclick="doCopy('${k}')">คัดลอก</button></span></div>`);
+  }
+  if (c.w) {
+    const shortW = c.w.replace(/^https?:\/\//, '').slice(0, 38);
+    rows.push(`<div class="c-row"><span class="c-lbl">🌐 เว็บไซต์</span><span class="c-val"><a href="${esc(c.w)}" target="_blank" rel="noopener">${esc(shortW)} ↗</a></span></div>`);
+  }
+  if (c.so && c.so.length) {
+    rows.push(`<div class="c-row"><span class="c-lbl">🔗 โซเชียล</span><span class="c-val">${c.so.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,'').slice(0,34))} ↗</a>`).join(' · ')}</span></div>`);
+  }
+  if (c.ac || c.ae) {
+    const addr = (lang === 'en' && c.ae) ? c.ae : (c.ac || c.ae);
+    const k = regCopy(addr, 'ที่อยู่');
+    rows.push(`<div class="c-row"><span class="c-lbl">📍 ที่อยู่</span><span class="c-val" style="color:#cbd5e1">${esc(addr)} <button class="copy-btn" onclick="doCopy('${k}')">คัดลอก</button></span></div>`);
+  }
+  const kAll = regCopy(buildContactSummaryText(co), 'ข้อมูลติดต่อทั้งหมด');
+  return `<div class="contact-box">
+    <div class="contact-title">
+      <span>📇 ช่องทางติดต่อ (Contact)</span>
+      <button class="copy-btn" onclick="doCopy('${kAll}')">📋 คัดลอกทั้งหมด</button>
+    </div>
+    ${rows.join('')}
+  </div>`;
+}
+
+function openModal(prod, co) {
+  const imgs = prod.imgs || [];
+  const pName = getProdName(prod) || '(ไม่ระบุชื่อผลิตภัณฑ์)';
+  document.getElementById('mTitle').textContent = pName;
+  document.getElementById('mOrig').textContent = (lang === 'th' && prod.n && prod.n !== pName) ? `ชื่อต้นฉบับ: ${prod.n}${prod.ne ? ' / ' + prod.ne : ''}` : '';
+  document.getElementById('mSub').textContent = `${co.cn}${co.en ? ' — ' + co.en : ''} | บูธ ${co.booth || '-'}`;
+  const mImg = document.getElementById('mImg');
+  mImg.src = imgs[0] || '';
+  const mThumbs = document.getElementById('mThumbs');
+  mThumbs.innerHTML = imgs.map((u, i) => `<img src="${esc(u)}" class="${i===0?'sel':''}" onclick="selectModalImg(this)">`).join('');
+  document.getElementById('mDesc').textContent = (prod.s ? `รุ่น/สเปก: ${prod.s} — ` : '') + (prod.d || 'ไม่มีคำอธิบายเพิ่มเติม');
+  document.getElementById('mContact').innerHTML = renderContactBox(co);
+  document.getElementById('mLinks').innerHTML =
+    `<a href="https://e.chtf.com/#/exhDetails/${prod.id}" target="_blank">เปิดหน้าผลิตภัณฑ์บน e.chtf.com ↗</a> &nbsp;|&nbsp; ` +
+    `<a href="https://e.chtf.com/#/exhorDetails/${co.id}" target="_blank">เปิดหน้าบริษัท ↗</a>` +
+    (imgs[0] ? ` &nbsp;|&nbsp; <a href="${esc(imgs[0])}" target="_blank">เปิดรูปขนาดเต็ม ↗</a>` : '');
+  document.getElementById('modal').classList.add('open');
+}
+function selectModalImg(el){
+  document.getElementById('mImg').src = el.src;
+  document.querySelectorAll('#mThumbs img').forEach(x => x.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+function render() {
+  copyStore = {};
+  copySeq = 0;
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const cat = catSel.value;
+  const onlyImgs = document.getElementById('onlyImgs').checked;
+  const onlyWx = document.getElementById('onlyWx').checked;
+  const onlyEmail = document.getElementById('onlyEmail').checked;
+  const container = document.getElementById('container');
+
+  if (mode === 'companies') {
+    const filtered = D.companies.filter(co => {
+      const c = co.c || {};
+      if (cat && !(co.cats || []).includes(cat)) return false;
+      if (onlyImgs && !(co.prods || []).some(p => p.imgs && p.imgs.length)) return false;
+      if (onlyWx && !(c.m || c.wx)) return false;
+      if (onlyEmail && !c.e) return false;
+      if (q) {
+        const hay = `${co.cn} ${co.en} ${co.tp_th} ${co.tp} ${co.p_th} ${co.p_en} ${co.p_cn} ${co.booth} ${c.n} ${c.e} ${c.m} ${c.t} ${c.w} ${(co.prods||[]).map(p=>p.nt+' '+p.n).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (page > totalPages) page = 1;
+    const slice = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+    document.getElementById('stats').textContent = `แสดง ${filtered.length.toLocaleString()} / ${D.total_companies.toLocaleString()} บริษัท | ${D.total_products.toLocaleString()} ผลิตภัณฑ์`;
+    container.className = 'grid';
+    container.innerHTML = slice.map((co, idx) => {
+      const prodsWithImg = (co.prods || []).filter(p => p.imgs && p.imgs.length);
+      const thumbsHtml = prodsWithImg.length ? `<div class="thumbs">${prodsWithImg.slice(0, 6).map((p, pi) => {
+        const pn = getProdName(p);
+        return `<div class="thumb-box" onclick="openCompanyProd(${(page-1)*PAGE_SIZE+idx}, ${pi})">` +
+        `<img loading="lazy" src="${esc(p.imgs[0])}" alt="${esc(pn)}"><div class="thumb-cap" title="${esc(pn + (p.n && p.n!==pn ? ' ('+p.n+')' : ''))}">${esc(pn)}</div></div>`;
+      }).join('')}</div>` : '';
+      const tpMain = getMainProdText(co);
+      const prof = getProfileText(co);
+      return `<div class="card">
+        <div class="card-head">
+          ${co.logo ? `<img class="logo" loading="lazy" src="${esc(co.logo)}" alt="">` : ''}
+          <div>
+            <div class="title-cn">${esc(co.cn)}</div>
+            ${co.en ? `<div class="title-en">${esc(co.en)}</div>` : ''}
+          </div>
+        </div>
+        <div class="tags">
+          ${(co.cats||[]).map(c => `<span class="tag">${esc(catMap[c] || c)}</span>`).join('')}
+          ${co.booth ? `<span class="tag booth">บูธ ${esc(co.booth)}</span>` : ''}
+        </div>
+        ${tpMain ? `<div class="tp"><strong>สินค้า/บริการ:</strong> ${esc(tpMain)}${(lang==='th' && co.tp && co.tp !== tpMain) ? `<div class="tp-sub">${esc(co.tp.slice(0,120))}</div>` : ''}</div>` : ''}
+        ${prof ? `<div class="profile" onclick="this.classList.toggle('expanded')" title="คลิกเพื่ออ่านฉบับเต็ม">${esc(prof)}</div>` : ''}
+        ${renderContactBox(co)}
+        ${thumbsHtml}
+        <div class="card-foot">
+          <span style="color:var(--muted)">ผลิตภัณฑ์: ${(co.prods||[]).length} รายการ (มีรูป ${prodsWithImg.length})</span>
+          <a href="https://e.chtf.com/#/exhorDetails/${co.id}" target="_blank">เปิดหน้าเว็บ CHTF ↗</a>
+        </div>
+      </div>`;
+    }).join('');
+    window._curCompanies = filtered;
+    renderPager(page, totalPages);
+  } else {
+    const filtered = allProducts.filter(p => {
+      const c = p.co.c || {};
+      if (cat && !(p.co.cats || []).includes(cat)) return false;
+      if (onlyImgs && !(p.imgs && p.imgs.length)) return false;
+      if (onlyWx && !(c.m || c.wx)) return false;
+      if (onlyEmail && !c.e) return false;
+      if (q) {
+        const hay = `${p.nt} ${p.n} ${p.ne} ${p.s} ${p.d} ${p.co.cn} ${p.co.en} ${p.co.booth} ${c.e} ${c.m}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const totalPages = Math.max(1, Math.ceil(filtered.length / 40));
+    if (page > totalPages) page = 1;
+    const slice = filtered.slice((page - 1) * 40, page * 40);
+    document.getElementById('stats').textContent = `แสดง ${filtered.length.toLocaleString()} / ${D.total_products.toLocaleString()} ผลิตภัณฑ์`;
+    container.className = 'prod-grid';
+    container.innerHTML = slice.map((p, idx) => {
+      const img = (p.imgs && p.imgs[0]) || p.co.pic || p.co.logo || '';
+      const pn = getProdName(p) || '(ไม่ระบุชื่อ)';
+      const c = p.co.c || {};
+      return `<div class="pcard">
+        <img loading="lazy" src="${esc(img)}" alt="${esc(pn)}" onclick="openFlatProd(${(page-1)*40+idx})">
+        <div class="pcard-body">
+          <div class="pcard-name">${esc(pn)}</div>
+          ${(lang==='th' && p.n && p.n !== pn) ? `<div class="pcard-sub">${esc(p.n)}</div>` : ''}
+          <div class="pcard-co">${esc(p.co.cn)}${p.co.booth ? ' · บูธ ' + esc(p.co.booth) : ''}</div>
+          ${(c.m || c.e) ? `<div style="font-size:11px;color:#86efac;margin-top:2px">${c.m ? '📱 ' + esc(c.m) : ''}${c.m && c.e ? ' · ' : ''}${c.e ? '✉️ ' + esc(c.e.slice(0,22)) : ''}</div>` : ''}
+          <div style="font-size:11.5px;margin-top:auto;padding-top:6px;display:flex;justify-content:space-between">
+            <span style="color:var(--muted)">${(p.imgs||[]).length} รูป</span>
+            <a href="https://e.chtf.com/#/exhDetails/${p.id}" target="_blank">รายละเอียด ↗</a>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    window._curProducts = filtered;
+    renderPager(page, totalPages);
+  }
+}
+
+function openCompanyProd(coIdx, pi) {
+  const co = window._curCompanies[coIdx];
+  const prodsWithImg = (co.prods || []).filter(p => p.imgs && p.imgs.length);
+  openModal(prodsWithImg[pi], co);
+}
+function openFlatProd(idx) {
+  const p = window._curProducts[idx];
+  openModal(p, p.co);
+}
+
+function renderPager(cur, total) {
+  const p = document.getElementById('pager');
+  p.innerHTML = `
+    <button ${cur<=1?'disabled':''} onclick="goPage(1)">« หน้าแรก</button>
+    <button ${cur<=1?'disabled':''} onclick="goPage(${cur-1})">‹ ก่อนหน้า</button>
+    <span style="font-size:13px;color:var(--muted)">หน้า ${cur} / ${total}</span>
+    <button ${cur>=total?'disabled':''} onclick="goPage(${cur+1})">ถัดไป ›</button>
+    <button ${cur>=total?'disabled':''} onclick="goPage(${total})">หน้าสุดท้าย »</button>
+  `;
+}
+function goPage(n){ page = n; render(); window.scrollTo({top:0, behavior:'smooth'}); }
+
+['q','cat','onlyImgs','onlyWx','onlyEmail'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener(id === 'q' ? 'input' : 'change', () => { page = 1; render(); });
+});
+document.getElementById('btnCompanies').addEventListener('click', () => {
+  mode = 'companies'; page = 1;
+  document.getElementById('btnCompanies').classList.add('active');
+  document.getElementById('btnProducts').classList.remove('active');
+  render();
+});
+document.getElementById('btnProducts').addEventListener('click', () => {
+  mode = 'products'; page = 1;
+  document.getElementById('btnProducts').classList.add('active');
+  document.getElementById('btnCompanies').classList.remove('active');
+  render();
+});
+render();
+</script>
+</body>
+</html>
