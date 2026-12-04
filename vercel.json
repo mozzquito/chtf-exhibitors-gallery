@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "api/mcp.js": {
+      "includeFiles": "chtf_data.js",
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" }
+  ]
+}
